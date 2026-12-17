@@ -1,0 +1,42 @@
+[package]
+name = "openultron-desktop"
+version = "1.2.0"
+description = "OpenUltron — Local-first AI voice assistant & file manager for Windows"
+authors = ["OpenUltron Contributors"]
+edition = "2021"
+license = "Apache-2.0"
+
+[lib]
+name = "openultron_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", features = ["json"] }
+sysinfo = "0.33"
+walkdir = "2"
+trash = "5"
+hound = "3.5"
+cpal = "0.15"
+dirs = "6"
+
+# Optional native Whisper.cpp offline STT binding (enable with `--features offline-whisper`)
+whisper-rs = { version = "0.13", optional = true }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+offline-whisper = ["dep:whisper-rs"]

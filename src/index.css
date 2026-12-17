@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Default Light Canvas (60-30-10 discipline) */
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1f5f9;
+  --border-hairline: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  /* Theme accent tokens (Crimson Core default) */
+  --accent-primary: #dc2626;
+  --accent-primary-hover: #b91c1c;
+  --accent-soft: rgba(220, 38, 38, 0.1);
+  --accent-ring: rgba(220, 38, 38, 0.32);
+  --orb-core: #ef4444;
+  --orb-secondary: #991b1b;
+}
+
+.dark {
+  --bg-canvas: #0b0f17;
+  --bg-surface: #111827;
+  --bg-surface-alt: #182235;
+  --border-hairline: #1f2937;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+}
+
+/* Customizable Theme Accents */
+[data-accent="crimson"] {
+  --accent-primary: #dc2626;
+  --accent-primary-hover: #b91c1c;
+  --accent-soft: rgba(220, 38, 38, 0.12);
+  --accent-ring: rgba(220, 38, 38, 0.35);
+  --orb-core: #ef4444;
+  --orb-secondary: #7f1d1d;
+}
+
+[data-accent="arctic"] {
+  --accent-primary: #0284c7;
+  --accent-primary-hover: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --accent-ring: rgba(2, 132, 199, 0.35);
+  --orb-core: #38bdf8;
+  --orb-secondary: #075985;
+}
+
+[data-accent="amber"] {
+  --accent-primary: #d97706;
+  --accent-primary-hover: #b45309;
+  --accent-soft: rgba(217, 119, 6, 0.12);
+  --accent-ring: rgba(217, 119, 6, 0.35);
+  --orb-core: #f59e0b;
+  --orb-secondary: #78350f;
+}
+
+[data-accent="emerald"] {
+  --accent-primary: #16a34a;
+  --accent-primary-hover: #15803d;
+  --accent-soft: rgba(22, 163, 74, 0.12);
+  --accent-ring: rgba(22, 163, 74, 0.35);
+  --orb-core: #22c55e;
+  --orb-secondary: #14532d;
+}
+
+[data-accent="graphite"] {
+  --accent-primary: #475569;
+  --accent-primary-hover: #334155;
+  --accent-soft: rgba(71, 85, 105, 0.14);
+  --accent-ring: rgba(71, 85, 105, 0.35);
+  --orb-core: #94a3b8;
+  --orb-secondary: #1e293b;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono, code, pre {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
